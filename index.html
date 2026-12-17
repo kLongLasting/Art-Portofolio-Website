@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>obsidianultraviolet.com — Ultraviolet Unvealed</title>
+    <style>
+      :root {
+        --main-violet: #6415a8;
+        --accent-lime: #b7f500;
+        --lavender: #c9a3ff;
+        --black: #111014;
+        --surface: #1a1724;
+        --surface-elevated: #241f33;
+        --text-main: #f7f4ff;
+        --text-soft: #d8c9f5;
+        --border-subtle: rgba(201, 163, 255, 0.25);
+        --radius: 16px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-color: var(--black);
+        color: var(--text-main);
+        line-height: 1.65;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.75rem;
+        background-color: rgba(17, 16, 20, 0.92);
+        border-bottom: 2px solid var(--main-violet);
+      }
+
+      .site-domain {
+        font-weight: 800;
+        font-size: 0.95rem;
+        color: var(--accent-lime);
+        text-decoration: none;
+      }
+
+      .top-link {
+        color: var(--lavender);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .hero-page {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 4rem 1.5rem;
+        background:
+          radial-gradient(
+            circle at 50% 18%,
+            rgba(100, 21, 168, 0.65),
+            transparent 60%
+          ),
+          var(--black);
+      }
+
+      .hero-box {
+        max-width: 780px;
+      }
+
+      .hero-title {
+        font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+        font-weight: 900;
+        line-height: 1.12;
+        margin-bottom: 1rem;
+      }
+
+      .hero-title span {
+        color: var(--lavender);
+      }
+
+      .hero-subtitle {
+        font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+        color: var(--accent-lime);
+        font-weight: 600;
+        margin-bottom: 2.25rem;
+      }
+      .btn-accent,
+      .btn-main,
+      .btn-back {
+        display: inline-block;
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 0.85rem 1.5rem;
+        border-radius: 12px;
+        text-decoration: none;
+        cursor: pointer;
+        border: 2px solid transparent;
+      }
+
+      .btn-accent {
+        background-color: var(--accent-lime);
+        color: var(--black);
+      }
+
+      .btn-main {
+        background-color: var(--main-violet);
+        color: var(--text-main);
+        border-color: var(--accent-lime);
+        margin-top: 0.5rem;
+      }
+
+      .btn-back {
+        background-color: var(--surface);
+        color: var(--accent-lime);
+        border-color: var(--main-violet);
+        margin-bottom: 1.5rem;
+      }
+
+      .artists-section {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 5rem 1.5rem 3.5rem;
+      }
+
+      .section-intro {
+        max-width: 840px;
+        margin-bottom: 3rem;
+        border-left: 5px solid var(--accent-lime);
+        padding-left: 1.25rem;
+      }
+
+      .section-intro h2 {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        color: var(--lavender);
+        margin-bottom: 0.75rem;
+      }
+
+      .section-intro p {
+        color: var(--text-soft);
+      }
+
+      .artist-list {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .artist-card {
+        display: grid;
+        grid-template-columns: minmax(220px, 300px) 1fr;
+        gap: 2rem;
+        align-items: center;
+        background-color: var(--surface);
+        border: 1.5px solid var(--border-subtle);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+      }
+
+      .artist-portrait {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 2px solid var(--main-violet);
+      }
+
+      .artist-details h3 {
+        font-size: 1.6rem;
+        color: var(--accent-lime);
+        margin-bottom: 0.75rem;
+      }
+
+      .artist-details p {
+        margin-bottom: 1rem;
+      }
+      .gallery-view {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 4rem;
+      }
+
+      .gallery-header-card {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.5rem;
+        background-color: var(--surface);
+        border: 1.5px solid var(--main-violet);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .gallery-avatar {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--accent-lime);
+      }
+
+      .gallery-header-card h2 {
+        font-size: 1.85rem;
+        color: var(--accent-lime);
+      }
+
+      .gallery-header-card p {
+        color: var(--text-soft);
+      }
+
+      .term-group {
+        margin-bottom: 3rem;
+      }
+
+      .term-heading {
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        background-color: var(--main-violet);
+        border-left: 4px solid var(--accent-lime);
+        display: inline-block;
+        padding: 0.35rem 0.95rem;
+        border-radius: 8px;
+        margin-bottom: 1.25rem;
+      }
+
+      .artworks-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .artwork-card {
+        background-color: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .artwork-card img {
+        width: 100%;
+        height: 260px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .artwork-body {
+        padding: 1.25rem;
+      }
+
+      .artwork-title {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--accent-lime);
+        margin-bottom: 0.5rem;
+      }
+
+      .artwork-desc {
+        font-size: 0.94rem;
+        color: var(--text-soft);
+      }
+
+      .last-page-footer {
+        background-color: var(--surface);
+        border-top: 3px solid var(--main-violet);
+        padding: 4rem 1.5rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      .footer-logo {
+        max-width: 180px;
+        height: auto;
+      }
+
+      .footer-credits {
+        color: var(--lavender);
+        line-height: 1.75;
+      }
+
+      .footer-credits strong {
+        color: var(--accent-lime);
+      }
+
+      @media (max-width: 720px) {
+        .artist-card {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="topbar">
+      <a
+        href="#"
+        class="site-domain"
+        onclick="
+          showMainPage();
+          return false;
+        "
+        >obsidianultraviolet.com</a
+      >
+      <a href="#artists-page" class="top-link" onclick="showMainPage()"
+        >Artists</a
+      >
+    </nav>
+
+    <div id="main-site-view">
+      <header class="hero-page">
+        <div class="hero-box">
+          <h1 class="hero-title">Ultraviolet <span>Unvealed</span></h1>
+          <p class="hero-subtitle">A studio collective museum</p>
+          <a href="#artists-page" class="btn-accent"
+            >Meet the artists behind Obsidian</a
+          >
+        </div>
+      </header>
+
+      <section id="artists-page" class="artists-section">
+        <div class="section-intro">
+          <h2>The authors of Obsidian Ultraviolet</h2>
+          <p>
+            This is a digital museum of collective artworks done by the team of
+            Obsidian during their first semester in Multimedia Arts within their
+            stay in Saint Louis University.
+          </p>
+        </div>
+
+        <div class="artist-list">
+          <article class="artist-card">
+            <img
+              src="images/artist1pic.png"
+              alt="Chynna Manlapaz"
+              class="artist-portrait"
+            />
+            <div class="artist-details">
+              <h3>Chynna Manlapaz</h3>
+              <p>
+                A passionate illustrator that specializes in both digital and
+                traditional art. She welcomed her spark back after trying art
+                again during the dire times of the global pandemic. From there,
+                she aimed to work hard and improve to create beautiful pieces
+                and artwork that can appease audiences and inspire growing
+                artists to continue pursuing their passion. She often focuses on
+                fanart for different types of shows, movies, and books to help
+                viewers visualize certain events, or show alternative endings
+                for some stories. Through her intuitive way of working, she uses
+                form and values to make viewers catch their eye.
+              </p>
+              <button
+                type="button"
+                class="btn-main"
+                onclick="openArtistGallery('artist1')"
+              >
+                Enter gallery
+              </button>
+            </div>
+          </article>
+
+          <article class="artist-card">
+            <img
+              src="images/artist2pic.jpeg"
+              alt="Hailey Manlulu"
+              class="artist-portrait"
+            />
+            <div class="artist-details">
+              <h3>Hailey Manlulu</h3>
+              <p>
+                A multimedia arts student whose love for illustration,
+                especially with digital arts, has shaped the way she views the
+                art industry. She became motivated to thrive for better art
+                styles through the famous games she plays and the shows that she
+                watches. She continues to explore the digital art community as
+                she primarily works on her clean linework, atmosphere, and
+                emotions of her art work.
+              </p>
+              <button
+                type="button"
+                class="btn-main"
+                onclick="openArtistGallery('artist2')"
+              >
+                Enter gallery
+              </button>
+            </div>
+          </article>
+          <article class="artist-card">
+            <img
+              src="images/artist3pic.png"
+              alt="Krizelle Mapanao"
+              class="artist-portrait"
+            />
+            <div class="artist-details">
+              <h3>Krizelle Mapanao</h3>
+              <p>
+                MAPANAO is a passionate multimedia artist with knowledge and
+                experience in different forms of visual arts, particularly
+                illustration. She has explored various creative fields,
+                including photography, filmmaking, traditional and digital art,
+                graphic design, and sound production. Her art style is inspired
+                by nature and often features organic shapes, flowers, plants,
+                and other natural elements. She enjoys incorporating whimsical,
+                cottagecore, fairy-like, and folk art influences into her works,
+                creating imaginative and nature-inspired designs.
+              </p>
+              <button
+                type="button"
+                class="btn-main"
+                onclick="openArtistGallery('artist3')"
+              >
+                Enter gallery
+              </button>
+            </div>
+          </article>
+
+          <article class="artist-card">
+            <img
+              src="images/artist4pic.JPEG"
+              alt="Leinathan Nocom"
+              class="artist-portrait"
+            />
+            <div class="artist-details">
+              <h3>Leinathan Nocom</h3>
+              <p>
+                A currently studying multimedia artist who has been a fan and a
+                maker of art since childhood. He started from copying cartoon
+                and anime characters he watched growing up, to producing fanart.
+                From there, he experimented with mediums like pencil,
+                watercolor, paint, digital, and even explored art forms like
+                photography, music, videography, graphics, and the like.
+              </p>
+              <button
+                type="button"
+                class="btn-main"
+                onclick="openArtistGallery('artist4')"
+              >
+                Enter gallery
+              </button>
+            </div>
+          </article>
+
+          <article class="artist-card">
+            <img
+              src="images/artist5pic.png"
+              alt="Secret Palangdan"
+              class="artist-portrait"
+            />
+            <div class="artist-details">
+              <h3>Secret Palangdan</h3>
+              <p>
+                A digital artist whose creative roots began with traditional
+                painting and filling sketchbooks before evolving into making
+                fanarts and commissions on multiple social media platforms.
+                Passionately practicing art and textile crafts during her years
+                in senior high, reignited her drive to push her skills further,
+                test the limits of creativity, and use inspirations to form a
+                significant art style. Her art grew to spark vibrant colors,
+                clean lines, and transformative rendering that gave the heart to
+                channel that passion into a job as a part-time illustrator
+                specializing in character design whilst studying multimedia
+                arts.
+              </p>
+              <button
+                type="button"
+                class="btn-main"
+                onclick="openArtistGallery('artist5')"
+              >
+                Enter gallery
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="last-page-footer">
+        <img
+          src="images/logo.png"
+          alt="Obsidian Ultraviolet Logo"
+          class="footer-logo"
+        />
+        <div class="footer-credits">
+          <p><strong>Obsidian Ultraviolet 2026</strong></p>
+          <p>In fullfilment of the final requirement for MMA 113</p>
+          <p>With the guidance of Ma'am Shena Gabon</p>
+        </div>
+      </footer>
+    </div>
+    <section id="gallery-artist1" class="gallery-view hidden">
+      <button type="button" class="btn-back" onclick="showMainPage()">
+        ← Back to Artists
+      </button>
+      <div class="gallery-header-card">
+        <img
+          src="images/artist1pic.png"
+          alt="Chynna Manlapaz"
+          class="gallery-avatar"
+        />
+        <div>
+          <h2>Chynna Manlapaz</h2>
+          <p>First Semester Multimedia Arts Gallery — Saint Louis University</p>
+        </div>
+      </div>
+
+      <div class="term-group">
+        <h3 class="term-heading">PRELIMS</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a1_art1.HEIC" alt="Still Life Shapes" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Still Life Shapes</h4>
+              <p class="artwork-desc">
+                A pencil drawing of different shapes like the rectangle, sphere,
+                cone, and cylinder. All rendered in a way to show the contrast
+                of value and to make the subjects look like they are
+                three-dimensional.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a1_art2.heic" alt="Tower of Various Textures" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Tower of Various Textures</h4>
+              <p class="artwork-desc">
+                A harshly rendered cylinder that is separated into 5 four parts
+                indicating difference in their textures. First being wood with
+                slight damages, metal, dark curly hair, scales of a fish, and
+                cloth.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a1_art3.HEIC" alt="Value Scales" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Value Scales</h4>
+              <p class="artwork-desc">
+                Using different pencils, the artist was able to show the smooth
+                transitions of the darkest to the lightest by controlling their
+                hand pressure. One segment shows a clearer difference by the
+                usage of boxes, and the other shows the steady change of values
+                in a single long row.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="term-group">
+        <h3 class="term-heading">MIDTERMS</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a1_art4.png" alt="Cubes and Textures, Again" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Cubes and Textures, Again</h4>
+              <p class="artwork-desc">
+                Now using digital art as a medium, the artist depicts different
+                textures though different techniques in digital rendering like
+                water, moss, clay, and fire.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a1_art5.png" alt="Livid Wolves" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Livid Wolves</h4>
+              <p class="artwork-desc">
+                Based on the zentangle made from the preliminary term, the
+                artist digitalized the piece and used different strokes and line
+                weights to depict overlapping of the wolves.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a1_art6.png" alt="A Bird’s Home Sweet Home" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">A Bird’s Home Sweet Home</h4>
+              <p class="artwork-desc">
+                This artwork is a sketch of two bird house ideas that applies
+                the two-point perspective. One is seen to be more basic with
+                intricate designs to give it more life, while the other is
+                inspired by gothic religious structures, to show elegance and
+                uniqueness to the house.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="term-group">
+        <h3 class="term-heading">FINALS</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a1_art7.png" alt="An Explorer’s Essentials" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">An Explorer’s Essentials</h4>
+              <p class="artwork-desc">
+                This artwork is an attempt to mimic a professional presentation
+                of an object concept art. Applying the idea of the character
+                using these materials to be an immortal monster who explores the
+                wilderness, the artist uses materials like bones, shells, glass,
+                and rope that are based on the creature’s findings and treasures
+                as it explores the world.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="term-group">
+        <h3 class="term-heading">MMA 112</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a1_art8.png" alt="Valentine’s Pursuit" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Valentine’s Pursuit</h4>
+              <p class="artwork-desc">
+                Inspired by CAPCOM’s infamous Resident Evil franchise,
+                specifically based on the Resident Evil 3 remake, the character
+                featured is Jill Valentine, placed behind a long herb that is
+                usually used for healing. The artist tries to mimic elements of
+                Art Nouveau into the artwork, with the usage of detailed curves
+                to show fire and smoke— and using flat colors and airbrush to
+                give more emphasis on the subject.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <button type="button" class="btn-back" onclick="showMainPage()">
+        ← Back to Artists
+      </button>
+    </section>
+    <section id="gallery-artist2" class="gallery-view hidden">
+      <button type="button" class="btn-back" onclick="showMainPage()">
+        ← Back to Artists
+      </button>
+      <div class="gallery-header-card">
+        <img
+          src="images/artist2pic.jpeg"
+          alt="Hailey Manlulu"
+          class="gallery-avatar"
+        />
+        <div>
+          <h2>Hailey Manlulu</h2>
+          <p>First Semester Multimedia Arts Gallery — Saint Louis University</p>
+        </div>
+      </div>
+
+      <div class="term-group">
+        <h3 class="term-heading">PRELIMS</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a2_art1.png" alt="The Depth of Geometric Shapes" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">The Depth of Geometric Shapes</h4>
+              <p class="artwork-desc">
+                A traditional illustration of different shapes (cylinder,
+                rectangle, cone, and a sphere) wherein it showcases the shadows
+                and how it focuses on the in-depth of every shapes’ shadows.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a2_art2.png" alt="How we Practice Shading" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">How we Practice Shading</h4>
+              <p class="artwork-desc">
+                This art showcases the art of the way the artist manipulates and
+                blends shadows to brighter light.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a2_art3.png" alt="Exploring Textures" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Exploring Textures</h4>
+              <p class="artwork-desc">
+                A unique way to explore different textures is to simply have fun
+                with it. For this illustration, 5 different textures were
+                hand-drawn into stacks.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="term-group">
+        <h3 class="term-heading">MIDTERMS</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a2_art4.png" alt="Zentangles" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Zentangles</h4>
+              <p class="artwork-desc">
+                Drawing different patterns is a fun way to do art. For this
+                illustration, a woman can be seen with her hair filled with
+                different shapes and patterns.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img
+              src="images/a2_art5.png"
+              alt="Two-point bird house perspective"
+            />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Two-point bird house perspective</h4>
+              <p class="artwork-desc">
+                A mushroom and strawberry bird-house, drawn in two different
+                perspectives. It showcases how perspective can elevate a
+                structural drawing and how important it is to art as well.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img
+              src="images/a2_art6.png"
+              alt="4 spheres and its own fun texture"
+            />
+            <div class="artwork-body">
+              <h4 class="artwork-title">4 spheres and its own fun texture</h4>
+              <p class="artwork-desc">
+                4 spheres are drawn with a twist. The 4 spheres have the texture
+                of water, furr, stone, and an egg.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="term-group">
+        <h3 class="term-heading">FINALS</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a2_art7.png" alt="The blacksmith’s forge" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">The blacksmith’s forge</h4>
+              <p class="artwork-desc">
+                Two weapons are designed as an inspiration to the game Genshin
+                Impact. The polearm and katana are designed to have a japanese
+                touch and aspect to it.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="term-group">
+        <h3 class="term-heading">MMA 112</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a2_art8.png" alt="Art Nouveau" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Art Nouveau</h4>
+              <p class="artwork-desc">
+                This illustration showcases the blend of modern art and art
+                aspects coming from the medieval era.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <button type="button" class="btn-back" onclick="showMainPage()">
+        ← Back to Artists
+      </button>
+    </section>
+    <section id="gallery-artist3" class="gallery-view hidden">
+      <button type="button" class="btn-back" onclick="showMainPage()">
+        ← Back to Artists
+      </button>
+      <div class="gallery-header-card">
+        <img
+          src="images/artist3pic.png"
+          alt="Krizelle Mapanao"
+          class="gallery-avatar"
+        />
+        <div>
+          <h2>Krizelle Mapanao</h2>
+          <p>First Semester Multimedia Arts Gallery — Saint Louis University</p>
+        </div>
+      </div>
+
+      <div class="term-group">
+        <h3 class="term-heading">PRELIMS</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a3_art1.png" alt="Value Scales" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Value Scales</h4>
+              <p class="artwork-desc">
+                A pencil exercise showing the transition from the darkest to the
+                lightest shades using different pencils and hand pressure.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a3_art2.png" alt="Exploration of Textures" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Exploration of Textures</h4>
+              <p class="artwork-desc">
+                An exercise exploring different pencil strokes and techniques to
+                create various textures and patterns.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img
+              src="images/a3_art3.png"
+              alt="A Study of Different Materials"
+            />
+            <div class="artwork-body">
+              <h4 class="artwork-title">A Study of Different Materials</h4>
+              <p class="artwork-desc">
+                A pencil drawing of wood, metal, hair, butterfly wings, and
+                jewels, showing their different textures through shading and
+                linework.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="term-group">
+        <h3 class="term-heading">MIDTERMS</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a3_art4.PNG" alt="Whimsical Birdhouses" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Whimsical Birdhouses</h4>
+              <p class="artwork-desc">
+                A digital illustration of two uniquely designed birdhouses
+                featuring intricate patterns, curved roofs, and nature-inspired
+                details using two-point perspective.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a3_art5.PNG" alt="Enchanted Pathways" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Enchanted Pathways</h4>
+              <p class="artwork-desc">
+                A digital zentangle-inspired artwork featuring a winding path
+                surrounded by intertwined trees in the form of arches. Its
+                intricate patterns and whimsical elements create the feeling of
+                entering a magical portal.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a3_art6.PNG" alt="Nature in Different Textures" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Nature in Different Textures</h4>
+              <p class="artwork-desc">
+                A digital rendering exercise featuring translucent plastic,
+                fibrous grass, mossy carved stone, and a Red Delicious apple. It
+                explores how different brushes, highlights, and shadows can
+                recreate various textures.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="term-group">
+        <h3 class="term-heading">FINALS</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a3_art7.png" alt="Herbalists Nook" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Herbalists Nook</h4>
+              <p class="artwork-desc">
+                A fantasy-inspired illustration featuring an enchanted botanical
+                book about floriography/herbology and flower liquid extractor,
+                surrounded by glowing flowers and whimsical details. The two
+                objects are imagined as Khloris’(The Goddess of Flowers)
+                personal belongings, created for her to use and cherish in her
+                own enchanted garden, her very own Eden.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="term-group">
+        <h3 class="term-heading">MMA 112</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a3_art8.png" alt="Nikki's Floral Reverie" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Nikki's Floral Reverie</h4>
+              <p class="artwork-desc">
+                A traditional Art Nouveau-inspired fan art featuring Nikki from
+                Infinity Nikki by Infold Games and Paper Games. Created using
+                alcohol markers, it incorporates colorful flowers, flowing
+                vines, and intricate borders to create a whimsical,
+                nature-inspired composition.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <button type="button" class="btn-back" onclick="showMainPage()">
+        ← Back to Artists
+      </button>
+    </section>
+    <section id="gallery-artist4" class="gallery-view hidden">
+      <button type="button" class="btn-back" onclick="showMainPage()">
+        ← Back to Artists
+      </button>
+      <div class="gallery-header-card">
+        <img
+          src="images/artist4pic.JPEG"
+          alt="Leinathan Nocom"
+          class="gallery-avatar"
+        />
+        <div>
+          <h2>Leinathan Nocom</h2>
+          <p>First Semester Multimedia Arts Gallery — Saint Louis University</p>
+        </div>
+      </div>
+
+      <div class="term-group">
+        <h3 class="term-heading">PRELIMS</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a4_art1.JPG" alt="Values/Tones Scale" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Values/Tones Scale</h4>
+              <p class="artwork-desc">
+                An activity showing the varying shades of different pencil
+                grades.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a4_art2.HEIC" alt="Light/Shading Practice" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Light/Shading Practice</h4>
+              <p class="artwork-desc">
+                An activity exercising the understanding of light direction,
+                shadows, and values that show the depth of different shapes and
+                objects.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a4_art3.JPG" alt="Texture Exercise" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Texture Exercise</h4>
+              <p class="artwork-desc">
+                An activity practicing the different textures of materials in
+                one cohesive shape/figure.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="term-group">
+        <h3 class="term-heading">MIDTERMS</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a4_art4.png" alt="Zentangles" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Zentangles</h4>
+              <p class="artwork-desc">
+                An activity utilizing space by filling it with patterns and
+                shapes
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a4_art5.psd" alt="2-Point Perspective" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">2-Point Perspective</h4>
+              <p class="artwork-desc">
+                A digital output made to practice drawing 3-dimentional figures
+                with two vanishing points.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a4_art6.PNG" alt="Digital Render" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Digital Render</h4>
+              <p class="artwork-desc">
+                A digital illustration featuring a semi-realistic render of
+                3-dimentional objects in the same shape and figure.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="term-group">
+        <h3 class="term-heading">FINALS</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a4_art7.png" alt="The Explorer’s Kit" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">The Explorer’s Kit</h4>
+              <p class="artwork-desc">
+                A Filipino-inspired props showcasing indigenous patterns and
+                materials. The two props are inspired by fire, specifically the
+                santelmo, a mythical creature that uses a flame as its form,
+                encapsulated in a lamp and giving power to the wielder of the
+                necktie.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="term-group">
+        <h3 class="term-heading">MMA 112</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a4_art8.psd" alt="ART NOUVEAU" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">ART NOUVEAU</h4>
+              <p class="artwork-desc">
+                An Art Nouveau piece featuring Vodyanitsa from Genshin Impact.
+                She is a Water Imp and an opera singer, associated with grace
+                and elegance. The art highlights her beauty along with vines and
+                flowers often seen around the character, as with Art Nouveau
+                pieces.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <button type="button" class="btn-back" onclick="showMainPage()">
+        ← Back to Artists
+      </button>
+    </section>
+    <section id="gallery-artist5" class="gallery-view hidden">
+      <button type="button" class="btn-back" onclick="showMainPage()">
+        ← Back to Artists
+      </button>
+      <div class="gallery-header-card">
+        <img
+          src="images/artist5pic.png"
+          alt="Secret Palangdan"
+          class="gallery-avatar"
+        />
+        <div>
+          <h2>Secret Palangdan</h2>
+          <p>First Semester Multimedia Arts Gallery — Saint Louis University</p>
+        </div>
+      </div>
+
+      <div class="term-group">
+        <h3 class="term-heading">PRELIMS</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a5_art1.JPG" alt="Verdant Values" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Verdant Values</h4>
+              <p class="artwork-desc">
+                First traditional rendition, accurately representing light and
+                shadows with the use of graphite pencils.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a5_art2.jpg" alt="Textural Pinnacle" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Textural Pinnacle</h4>
+              <p class="artwork-desc">
+                Depiction of different real-life textures with the application
+                of different techniques in shading.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a5_art3.png" alt="Composition" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Composition</h4>
+              <p class="artwork-desc">
+                Applying previous lessons by copying a real image and measuring
+                the scales of each object.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="term-group">
+        <h3 class="term-heading">MIDTERMS</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a5_art4.png" alt="Gaze" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Gaze</h4>
+              <p class="artwork-desc">
+                A digitally rendered zentangle piece of a woman. Shapes and
+                colors formed to show sectioned parts like makeup, clothes and
+                hair.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a5_art5.png" alt="Point of View" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Point of View</h4>
+              <p class="artwork-desc">
+                A two point perspective depicted by two bird houses, shaded with
+                pink shadows for depth and lighting.
+              </p>
+            </div>
+          </article>
+          <article class="artwork-card">
+            <img src="images/a5_art6.PNG" alt="Render" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Render</h4>
+              <p class="artwork-desc">
+                Cube objects realistically rendered based on the textures of
+                each item, showing contrasting values.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="term-group">
+        <h3 class="term-heading">FINALS</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a5_art7.png" alt="Herbalist's nook" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Herbalist's nook</h4>
+              <p class="artwork-desc">
+                Two objects colored and semi-realistically rendered to showcase
+                understanding of bending and sculpting shapes with a texture of
+                choice. Creativity is explored to achieve a coherent usable item
+                in a fantasy realm that manipulates the fundamental skills
+                earned throughout the semester.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="term-group">
+        <h3 class="term-heading">MMA 112</h3>
+        <div class="artworks-grid">
+          <article class="artwork-card">
+            <img src="images/a5_art8.png" alt="Rarest of diamonds" />
+            <div class="artwork-body">
+              <h4 class="artwork-title">Rarest of diamonds</h4>
+              <p class="artwork-desc">
+                An art nouveau piece done with miss rarity as the center
+                attraction, invited with a spiral framing, illuminated graphics
+                and softly rendered features.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <button type="button" class="btn-back" onclick="showMainPage()">
+        ← Back to Artists
+      </button>
+    </section>
+
+    <script>
+      function openArtistGallery(artistId) {
+        document.getElementById("main-site-view").classList.add("hidden");
+        document.querySelectorAll(".gallery-view").forEach((view) => {
+          view.classList.add("hidden");
+        });
+
+        const target = document.getElementById("gallery-" + artistId);
+        if (target) {
+          target.classList.remove("hidden");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showMainPage() {
+        document.querySelectorAll(".gallery-view").forEach((view) => {
+          view.classList.add("hidden");
+        });
+        document.getElementById("main-site-view").classList.remove("hidden");
+      }
+
+    </script>
+  </body>
+</html>
+
+}

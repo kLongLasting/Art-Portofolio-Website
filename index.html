@@ -46,14 +46,13 @@
         top: 0;
         z-index: 100;
         display: flex;
-        justify-content: space-between;
+        justify-content: center;
         align-items: center;
         padding: 1rem 1.75rem;
         background-color: rgba(17, 16, 20, 0.92);
-        border-bottom: 2px solid var(--main-violet);
       }
 
-      .site-domain {
+      #site-domain {
         font-weight: 800;
         font-size: 0.95rem;
         color: var(--accent-lime);
@@ -124,7 +123,7 @@
       .btn-main {
         background-color: var(--main-violet);
         color: var(--text-main);
-        border-color: var(--accent-lime);
+        /* border-color: var(--accent-lime); */
         margin-top: 0.5rem;
       }
 
@@ -180,7 +179,6 @@
         aspect-ratio: 1 / 1;
         object-fit: cover;
         border-radius: 12px;
-        border: 2px solid var(--main-violet);
       }
 
       .artist-details h3 {
@@ -204,7 +202,6 @@
         align-items: center;
         gap: 1.5rem;
         background-color: var(--surface);
-        border: 1.5px solid var(--main-violet);
         border-radius: var(--radius);
         padding: 1.5rem;
         margin-bottom: 3rem;
@@ -259,7 +256,7 @@
       .artwork-card img {
         width: 100%;
         height: 260px;
-        object-fit: contain;
+        object-fit: cover;
         display: block;
       }
 
@@ -313,18 +310,7 @@
   </head>
   <body>
     <nav class="topbar">
-      <a
-        href="#"
-        class="site-domain"
-        onclick="
-          showMainPage();
-          return false;
-        "
-        >obsidianultraviolet.com</a
-      >
-      <a href="#artists-page" class="top-link" onclick="showMainPage()"
-        >Artists</a
-      >
+      <a href="index.html" id="site-domain">obsidianultraviolet.com</a>
     </nav>
 
     <div id="main-site-view">
@@ -351,7 +337,7 @@
         <div class="artist-list">
           <article class="artist-card">
             <img
-              src="images/artist1pic.png"
+              src="images/Manlapaz/chynna.jpg"
               alt="Chynna Manlapaz"
               class="artist-portrait"
             />
@@ -381,7 +367,7 @@
 
           <article class="artist-card">
             <img
-              src="images/artist2pic.jpeg"
+              src="images/Manlulu/hailey.jpeg"
               alt="Hailey Manlulu"
               class="artist-portrait"
             />
@@ -407,7 +393,7 @@
           </article>
           <article class="artist-card">
             <img
-              src="images/artist3pic.png"
+              src="images/Mapanao/krizelle.png"
               alt="Krizelle Mapanao"
               class="artist-portrait"
             />
@@ -436,7 +422,7 @@
 
           <article class="artist-card">
             <img
-              src="images/artist4pic.JPEG"
+              src="images/Nocom/leinathan.png"
               alt="Leinathan Nocom"
               class="artist-portrait"
             />
@@ -462,7 +448,7 @@
 
           <article class="artist-card">
             <img
-              src="images/artist5pic.png"
+              src="images/Palangdan/secret.png"
               alt="Secret Palangdan"
               class="artist-portrait"
             />
@@ -512,7 +498,7 @@
       </button>
       <div class="gallery-header-card">
         <img
-          src="images/artist1pic.png"
+          src="images/Manlapaz/chynna.jpg"
           alt="Chynna Manlapaz"
           class="gallery-avatar"
         />
@@ -526,7 +512,10 @@
         <h3 class="term-heading">PRELIMS</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a1_art1.HEIC" alt="Still Life Shapes" />
+            <img
+              src="images/Manlapaz/manlapaz-Still-Life-Shapes.png"
+              alt="Still Life Shapes"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Still Life Shapes</h4>
               <p class="artwork-desc">
@@ -538,7 +527,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a1_art2.heic" alt="Tower of Various Textures" />
+            <img
+              src="images/Manlapaz/manlapaz-Tower-Of-Textures.png"
+              alt="Tower of Various Textures"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Tower of Various Textures</h4>
               <p class="artwork-desc">
@@ -550,7 +542,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a1_art3.HEIC" alt="Value Scales" />
+            <img
+              src="images/Manlapaz/manlapaz-Value-Scales.png"
+              alt="Value Scales"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Value Scales</h4>
               <p class="artwork-desc">
@@ -569,7 +564,10 @@
         <h3 class="term-heading">MIDTERMS</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a1_art4.png" alt="Cubes and Textures, Again" />
+            <img
+              src="images/Manlapaz/manlapaz-Cubes-And-Textures.png"
+              alt="Cubes and Textures, Again"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Cubes and Textures, Again</h4>
               <p class="artwork-desc">
@@ -580,7 +578,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a1_art5.png" alt="Livid Wolves" />
+            <img
+              src="images/Manlapaz/manlapaz-Livid-Wolves.png"
+              alt="Livid Wolves"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Livid Wolves</h4>
               <p class="artwork-desc">
@@ -591,7 +592,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a1_art6.png" alt="A Bird’s Home Sweet Home" />
+            <img
+              src="images/Manlapaz/manlapaz-Birds-Sweet-Home.png"
+              alt="A Bird’s Home Sweet Home"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">A Bird’s Home Sweet Home</h4>
               <p class="artwork-desc">
@@ -609,7 +613,10 @@
         <h3 class="term-heading">FINALS</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a1_art7.png" alt="An Explorer’s Essentials" />
+            <img
+              src="images/Manlapaz/manlapaz-Explorers-Essentials.png"
+              alt="An Explorer’s Essentials"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">An Explorer’s Essentials</h4>
               <p class="artwork-desc">
@@ -629,7 +636,10 @@
         <h3 class="term-heading">MMA 112</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a1_art8.png" alt="Valentine’s Pursuit" />
+            <img
+              src="images/Manlapaz/manlapaz-Valentines-Pursuit.png"
+              alt="Valentine’s Pursuit"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Valentine’s Pursuit</h4>
               <p class="artwork-desc">
@@ -656,7 +666,7 @@
       </button>
       <div class="gallery-header-card">
         <img
-          src="images/artist2pic.jpeg"
+          src="images/Manlulu/hailey.jpeg"
           alt="Hailey Manlulu"
           class="gallery-avatar"
         />
@@ -670,7 +680,10 @@
         <h3 class="term-heading">PRELIMS</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a2_art1.png" alt="The Depth of Geometric Shapes" />
+            <img
+              src="images/Manlulu/malulu-Depth-of-Geometric-Shapes.PNG"
+              alt="The Depth of Geometric Shapes"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">The Depth of Geometric Shapes</h4>
               <p class="artwork-desc">
@@ -681,7 +694,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a2_art2.png" alt="How we Practice Shading" />
+            <img
+              src="images/Manlulu/malulu-Practice-Shading.PNG"
+              alt="How we Practice Shading"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">How we Practice Shading</h4>
               <p class="artwork-desc">
@@ -691,7 +707,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a2_art3.png" alt="Exploring Textures" />
+            <img
+              src="images/Manlulu/malulu-Exploring-Textures.PNG"
+              alt="Exploring Textures"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Exploring Textures</h4>
               <p class="artwork-desc">
@@ -708,7 +727,7 @@
         <h3 class="term-heading">MIDTERMS</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a2_art4.png" alt="Zentangles" />
+            <img src="images/Manlulu/malulu-Zentangles.PNG" alt="Zentangles" />
             <div class="artwork-body">
               <h4 class="artwork-title">Zentangles</h4>
               <p class="artwork-desc">
@@ -720,7 +739,7 @@
           </article>
           <article class="artwork-card">
             <img
-              src="images/a2_art5.png"
+              src="images/Manlulu/malulu-Two-Point-Bird.PNG"
               alt="Two-point bird house perspective"
             />
             <div class="artwork-body">
@@ -734,7 +753,7 @@
           </article>
           <article class="artwork-card">
             <img
-              src="images/a2_art6.png"
+              src="images/Manlulu/malulu-Four-Spheres.PNG"
               alt="4 spheres and its own fun texture"
             />
             <div class="artwork-body">
@@ -751,7 +770,10 @@
         <h3 class="term-heading">FINALS</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a2_art7.png" alt="The blacksmith’s forge" />
+            <img
+              src="images/Manlulu/malulu-Blacksmiths-Forge.PNG"
+              alt="The blacksmith’s forge"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">The blacksmith’s forge</h4>
               <p class="artwork-desc">
@@ -768,7 +790,10 @@
         <h3 class="term-heading">MMA 112</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a2_art8.png" alt="Art Nouveau" />
+            <img
+              src="images/Manlulu/malulu-Art-Nouveau.PNG"
+              alt="Art Nouveau"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Art Nouveau</h4>
               <p class="artwork-desc">
@@ -790,7 +815,7 @@
       </button>
       <div class="gallery-header-card">
         <img
-          src="images/artist3pic.png"
+          src="images/Mapanao/krizelle.png"
           alt="Krizelle Mapanao"
           class="gallery-avatar"
         />
@@ -804,7 +829,10 @@
         <h3 class="term-heading">PRELIMS</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a3_art1.png" alt="Value Scales" />
+            <img
+              src="images/Mapanao/mapanao-Value-Scales.png"
+              alt="Value Scales"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Value Scales</h4>
               <p class="artwork-desc">
@@ -814,7 +842,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a3_art2.png" alt="Exploration of Textures" />
+            <img
+              src="images/Mapanao/mapanao-Exploration-Of-Textures.png"
+              alt="Exploration of Textures"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Exploration of Textures</h4>
               <p class="artwork-desc">
@@ -825,7 +856,7 @@
           </article>
           <article class="artwork-card">
             <img
-              src="images/a3_art3.png"
+              src="images/Mapanao/mapanao-Different-Materials.png"
               alt="A Study of Different Materials"
             />
             <div class="artwork-body">
@@ -844,7 +875,10 @@
         <h3 class="term-heading">MIDTERMS</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a3_art4.PNG" alt="Whimsical Birdhouses" />
+            <img
+              src="images/Mapanao/mapanao-Whimsical-Birdhouses.png"
+              alt="Whimsical Birdhouses"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Whimsical Birdhouses</h4>
               <p class="artwork-desc">
@@ -855,7 +889,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a3_art5.PNG" alt="Enchanted Pathways" />
+            <img
+              src="images/Mapanao/mapanao-Enchanted-Pathways.png"
+              alt="Enchanted Pathways"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Enchanted Pathways</h4>
               <p class="artwork-desc">
@@ -867,7 +904,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a3_art6.PNG" alt="Nature in Different Textures" />
+            <img
+              src="images/Mapanao/mapanao-Nature-In-Different-Textures.png"
+              alt="Nature in Different Textures"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Nature in Different Textures</h4>
               <p class="artwork-desc">
@@ -884,7 +924,10 @@
         <h3 class="term-heading">FINALS</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a3_art7.png" alt="Herbalists Nook" />
+            <img
+              src="images/Mapanao/mapanao-Herbalists-Nook.png"
+              alt="Herbalists Nook"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Herbalists Nook</h4>
               <p class="artwork-desc">
@@ -904,7 +947,10 @@
         <h3 class="term-heading">MMA 112</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a3_art8.png" alt="Nikki's Floral Reverie" />
+            <img
+              src="images/Mapanao/mapanao-Nikkis-Floral-Reverie.png"
+              alt="Nikki's Floral Reverie"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Nikki's Floral Reverie</h4>
               <p class="artwork-desc">
@@ -929,7 +975,7 @@
       </button>
       <div class="gallery-header-card">
         <img
-          src="images/artist4pic.JPEG"
+          src="images/Nocom/leinathan.png"
           alt="Leinathan Nocom"
           class="gallery-avatar"
         />
@@ -943,7 +989,10 @@
         <h3 class="term-heading">PRELIMS</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a4_art1.JPG" alt="Values/Tones Scale" />
+            <img
+              src="images/Nocom/nocom-Values-Tones-Scale.png"
+              alt="Values/Tones Scale"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Values/Tones Scale</h4>
               <p class="artwork-desc">
@@ -953,7 +1002,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a4_art2.HEIC" alt="Light/Shading Practice" />
+            <img
+              src="images/Nocom/nocom-Light-Shading-Practice.png"
+              alt="Light/Shading Practice"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Light/Shading Practice</h4>
               <p class="artwork-desc">
@@ -964,7 +1016,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a4_art3.JPG" alt="Texture Exercise" />
+            <img
+              src="images/Nocom/nocom-Texture-Exercise.png"
+              alt="Texture Exercise"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Texture Exercise</h4>
               <p class="artwork-desc">
@@ -980,7 +1035,7 @@
         <h3 class="term-heading">MIDTERMS</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a4_art4.png" alt="Zentangles" />
+            <img src="images/Nocom/nocom-Zentangles.png" alt="Zentangles" />
             <div class="artwork-body">
               <h4 class="artwork-title">Zentangles</h4>
               <p class="artwork-desc">
@@ -990,7 +1045,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a4_art5.psd" alt="2-Point Perspective" />
+            <img
+              src="images/Nocom/nocom-Two-Point-Perspective.png"
+              alt="2-Point Perspective"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">2-Point Perspective</h4>
               <p class="artwork-desc">
@@ -1000,7 +1058,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a4_art6.PNG" alt="Digital Render" />
+            <img
+              src="images/Nocom/nocom-Digital-Render.png"
+              alt="Digital Render"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Digital Render</h4>
               <p class="artwork-desc">
@@ -1015,7 +1076,10 @@
         <h3 class="term-heading">FINALS</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a4_art7.png" alt="The Explorer’s Kit" />
+            <img
+              src="images/Nocom/nocom-Explorers-Kit.png"
+              alt="The Explorer’s Kit"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">The Explorer’s Kit</h4>
               <p class="artwork-desc">
@@ -1034,7 +1098,7 @@
         <h3 class="term-heading">MMA 112</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a4_art8.psd" alt="ART NOUVEAU" />
+            <img src="images/Nocom/nocom-Art-Nouveau.png" alt="ART NOUVEAU" />
             <div class="artwork-body">
               <h4 class="artwork-title">ART NOUVEAU</h4>
               <p class="artwork-desc">
@@ -1059,7 +1123,7 @@
       </button>
       <div class="gallery-header-card">
         <img
-          src="images/artist5pic.png"
+          src="images/Palangdan/secret.png"
           alt="Secret Palangdan"
           class="gallery-avatar"
         />
@@ -1073,7 +1137,10 @@
         <h3 class="term-heading">PRELIMS</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a5_art1.JPG" alt="Verdant Values" />
+            <img
+              src="images/Palangdan/palangdan-Verdant-Values.jpg"
+              alt="Verdant Values"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Verdant Values</h4>
               <p class="artwork-desc">
@@ -1083,7 +1150,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a5_art2.jpg" alt="Textural Pinnacle" />
+            <img
+              src="images/Palangdan/palangdan-Textural-Pinnacle.jpg"
+              alt="Textural Pinnacle"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Textural Pinnacle</h4>
               <p class="artwork-desc">
@@ -1093,7 +1163,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a5_art3.png" alt="Composition" />
+            <img
+              src="images/Palangdan/palangdan-Composition.png"
+              alt="Composition"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Composition</h4>
               <p class="artwork-desc">
@@ -1109,7 +1182,7 @@
         <h3 class="term-heading">MIDTERMS</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a5_art4.png" alt="Gaze" />
+            <img src="images/Palangdan/palangdan-Gaze.png" alt="Gaze" />
             <div class="artwork-body">
               <h4 class="artwork-title">Gaze</h4>
               <p class="artwork-desc">
@@ -1120,7 +1193,10 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a5_art5.png" alt="Point of View" />
+            <img
+              src="images/Palangdan/palangdan-Point-of-View.png"
+              alt="Point of View"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Point of View</h4>
               <p class="artwork-desc">
@@ -1130,7 +1206,7 @@
             </div>
           </article>
           <article class="artwork-card">
-            <img src="images/a5_art6.PNG" alt="Render" />
+            <img src="images/Palangdan/palangdan-Render.PNG" alt="Render" />
             <div class="artwork-body">
               <h4 class="artwork-title">Render</h4>
               <p class="artwork-desc">
@@ -1145,7 +1221,10 @@
         <h3 class="term-heading">FINALS</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a5_art7.png" alt="Herbalist's nook" />
+            <img
+              src="images/Palangdan/palangdan-Herbalists-Nook.png"
+              alt="Herbalist's nook"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Herbalist's nook</h4>
               <p class="artwork-desc">
@@ -1164,7 +1243,10 @@
         <h3 class="term-heading">MMA 112</h3>
         <div class="artworks-grid">
           <article class="artwork-card">
-            <img src="images/a5_art8.png" alt="Rarest of diamonds" />
+            <img
+              src="images/Palangdan/palangdan-Rarest-of-Diamonds.png"
+              alt="Rarest of diamonds"
+            />
             <div class="artwork-body">
               <h4 class="artwork-title">Rarest of diamonds</h4>
               <p class="artwork-desc">
@@ -1202,7 +1284,6 @@
         });
         document.getElementById("main-site-view").classList.remove("hidden");
       }
-
     </script>
   </body>
 </html>
